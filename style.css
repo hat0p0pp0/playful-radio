@@ -1,0 +1,104 @@
+/* リッチなリフレクション — PLAYFUL LEADERS CHIYODA TeamD 振り返りラジオ */
+:root{
+  --coral:#EF7A78; --yellow:#F7D35A; --teal:#3FAFB0; --blue:#4AAAD8; --olive:#C4BE47; --orange:#F08A3E; --pink:#E64D86; --green:#3BAE5E;
+  --ink:#2B2B2B; --sub:#6B6B6B; --paper:#FFFCF4; --card:#FFFFFF; --line:#EEE6D6;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ヘッダー / ナビ */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,252,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:15px;white-space:nowrap}
+.brand img{height:30px;width:auto}
+.bt{}
+@media(max-width:600px){.bt{display:none}.top-in{padding:10px 10px;gap:8px}.nav{gap:4px}.nav a{padding:4px 8px;font-size:11.5px}}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card)}
+.nav a[aria-current="page"]{color:#fff;border-color:transparent}
+.nav a.c-cover[aria-current="page"]{background:var(--ink)}
+.nav a.c-zen[aria-current="page"]{background:var(--coral)}
+.nav a.c-kou[aria-current="page"]{background:var(--blue)}
+.nav a.c-aft[aria-current="page"]{background:var(--olive)}
+
+main{max-width:960px;margin:0 auto;padding:0 16px 40px}
+section{margin:40px 0}
+h2{font-size:22px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent,var(--coral));box-shadow:16px 0 0 var(--yellow),32px 0 0 var(--teal);margin-right:34px}
+.lead{color:var(--sub);margin:0 0 16px}
+
+/* 表紙 */
+.hero{position:relative;text-align:center;padding:36px 0 8px;overflow:hidden}
+.hero .logo{width:min(560px,90%);margin:0 auto}
+.dots span{position:absolute;border-radius:50%;opacity:.85;z-index:-1}
+.title-badge{display:inline-block;margin:22px 0 6px;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:.04em;line-height:1.3}
+.title-badge em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.sub{color:var(--sub);font-weight:700;margin:0}
+
+/* エピソードカード */
+.eps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ep{display:block;text-decoration:none;background:var(--card);border-radius:var(--r);overflow:hidden;border:2px solid var(--line);transition:transform .15s,box-shadow .15s}
+.ep:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.ep .thumb{aspect-ratio:16/10;background:#f4efe3 center/cover no-repeat}
+.ep .thumb.contain{background-size:contain;background-color:#fff}
+.ep .body{padding:12px 16px 16px}
+.ep .tag{display:inline-block;font-size:12px;font-weight:900;color:#fff;padding:2px 10px;border-radius:999px}
+.ep h3{margin:6px 0 2px;font-size:18px}
+.ep p{margin:0;color:var(--sub);font-size:14px}
+
+/* パーソナリティ */
+.people{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.people{grid-template-columns:repeat(4,1fr)}}
+.person{background:var(--card);border-radius:var(--r);padding:14px;text-align:center;border:2px solid var(--line)}
+.person img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--c)}
+.person h3{margin:10px 0 0;font-size:20px}
+.person p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+
+/* フライヤー */
+.flyer{border-radius:var(--r);overflow:hidden;border:2px solid var(--line);cursor:zoom-in;background:#fff}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+
+/* エピソードページ */
+.ep-hero{margin-top:20px;border-radius:calc(var(--r) + 6px);overflow:hidden;background:var(--card);border:2px solid var(--line)}
+.ep-hero img{width:100%;max-height:62vh;object-fit:cover}
+.ep-hero img.contain{object-fit:contain;padding:24px;max-height:48vh;margin:0 auto}
+.ep-head{padding:18px 18px 6px}
+.ep-head .tag{display:inline-block;font-size:13px;font-weight:900;color:#fff;padding:3px 12px;border-radius:999px;background:var(--accent)}
+.ep-head h1{margin:8px 0 4px;font-size:clamp(24px,5vw,32px);line-height:1.35}
+.ep-head p{margin:0;color:var(--sub)}
+
+.player{position:sticky;top:56px;z-index:10;margin:14px 0 0;padding:12px;background:var(--card);border-radius:var(--r);border:2px solid var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.player .now{font-size:13px;font-weight:700;margin:0 0 6px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player audio{width:100%;height:44px}
+.speed{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.speed .sl{font-size:12px;font-weight:900;margin-right:2px}
+.speed button{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.speed button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.block{background:var(--card);border-radius:var(--r);border:2px solid var(--line);overflow:hidden}
+.block h3{margin:0;padding:12px 16px;font-size:16px;background:color-mix(in srgb,var(--accent) 14%,#fff)}
+.block ol{list-style:none;margin:0;padding:6px}
+.block button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:baseline;padding:10px;border-radius:12px;cursor:pointer}
+.block button:hover,.block button:focus-visible{background:#f7f2e6}
+.block button.playing{background:color-mix(in srgb,var(--accent) 18%,#fff)}
+.t{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--accent);min-width:3.4em}
+
+/* 下部ナビ */
+.next{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.next a{text-decoration:none;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:2px solid var(--line);font-weight:700}
+.next a span.d{width:14px;height:14px;border-radius:50%;flex:none}
+.next a small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+
+footer{text-align:center;color:var(--sub);font-size:12px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+footer a{color:var(--sub)}
+
+/* 拡大表示 */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:12px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:100%;object-fit:contain;border-radius:8px}
