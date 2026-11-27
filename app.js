@@ -2,6 +2,17 @@
 (function () {
   const audio = document.querySelector("audio");
   if (audio) {
+    // 音声が読み込めなかったときに理由を表示
+    const srcs = [...audio.querySelectorAll("source")].map((s) => s.getAttribute("src"));
+    const showErr = () => {
+      const n = document.querySelector(".now");
+      if (!n || n.dataset.err) return;
+      n.dataset.err = "1"; n.style.color = "#c0392b"; n.style.whiteSpace = "normal";
+      n.textContent = "⚠ 音声を読み込めませんでした（" + srcs.join(" / ") + " がリポジトリの一番上にあるか確認してください）";
+    };
+    audio.addEventListener("error", showErr, true);
+    const check = () => { if (audio.networkState === 3) showErr(); };
+    setTimeout(check, 2500); audio.addEventListener("play", () => setTimeout(check, 1500));
     const btns = [...document.querySelectorAll("[data-t]")];
     const now = document.querySelector(".now");
     const toSec = (s) => s.split(":").reduce((a, v) => a * 60 + Number(v), 0);
